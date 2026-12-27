@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parser-differ"
+version = "0.1.0"
+description = "Find where JWT libraries disagree about the same token, and detect tokens that exploit it"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyyaml>=6", "pysigma>=0.11"]
+
+[project.scripts]
+parser-differ = "parserdiffer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["parserdiffer*"]
