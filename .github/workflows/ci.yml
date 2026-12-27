@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Plain git, because actions/checkout can't fetch repos that use SHA-256 object IDs.
+      - name: Checkout
+        run: |
+          format=sha1
+          if [ "${#GITHUB_SHA}" = 64 ]; then format=sha256; fi
+          git init -q --object-format=$format .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: runners/go/go.mod
+          cache: false
+      # Node, PHP and Composer come with the image.
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: pip install -e ".[dev]"
+      - run: parser-differ setup
+      - name: Tests, with every library required
+        run: pytest -q -rs
+        env:
+          ALL_RUNNERS: "1"
+      - run: parser-differ run --langs python,node,go,ruby,php --fuzz 2000
