@@ -1,0 +1,9 @@
+// One JWT Seen in Several Spellings
+// Generated from parserdiffer/rules.py; do not edit by hand.
+// The same decoded token arrived as different text. Someone may be replaying a revoked token.
+JwtGuard_CL
+| where event == "jwt_guard"
+| summarize Spellings = dcount(raw_id), Requests = count(), Sources = make_set(source),
+    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by token_id
+| where Spellings > 1
+| sort by Spellings desc

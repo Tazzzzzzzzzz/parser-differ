@@ -1,0 +1,12 @@
+// JWT Not in Its Normal Form
+// Generated from parserdiffer/rules.py; do not edit by hand.
+// Expects the output of `parser-differ check` in a custom table called JwtGuard_CL.
+//   shape_encoding: A segment is not canonical base64url: padding, spare bits, whitespace or other characters
+//   shape_segments: The token doesn't have exactly three parts
+//   shape_json: The token uses JSON serialization instead of the compact form
+//   shape_size: The token is longer than any normal one
+JwtGuard_CL
+| where event == "jwt_guard" and families has "shape"
+| summarize Tokens = dcount(token_id), Requests = count(), Findings = make_set(findings),
+    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by source
+| sort by Requests desc

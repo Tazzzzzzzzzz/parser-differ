@@ -1,0 +1,1 @@
+where(event=jwt_guard) groupby(token_id) calculate(unique:raw_id) having(unique:raw_id>1)

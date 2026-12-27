@@ -1,0 +1,23 @@
+title: Unsigned JWT in a URL
+id: 49495996-518d-5f3d-9516-b2227c8b3fae
+status: experimental
+description: |
+    A URL carries a JWT whose header asks for alg none. Works on plain web logs, without the guard.
+    Generated from parserdiffer/rules.py; do not edit by hand.
+references:
+    - https://www.rfc-editor.org/rfc/rfc8725
+author: Tazzzzzzzzzz
+date: 2026-12-27
+tags:
+    - attack.credential-access
+    - attack.t1606
+    - attack.t1190
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-query|re: '(?:eyJhbGciOiJub25l|eyJhbGciOiJub25F|eyJhbGciOiJub05l|eyJhbGciOiJub05F|eyJhbGciOiJuT25l|eyJhbGciOiJuT25F|eyJhbGciOiJuT05l|eyJhbGciOiJuT05F|eyJhbGciOiJOb25l|eyJhbGciOiJOb25F|eyJhbGciOiJOb05l|eyJhbGciOiJOb05F|eyJhbGciOiJOT25l|eyJhbGciOiJOT25F|eyJhbGciOiJOT05l|eyJhbGciOiJOT05F|eyJhbGciOiAibm9uZ|eyJhbGciOiAibm9uR|eyJhbGciOiAibm9OZ|eyJhbGciOiAibm9OR|eyJhbGciOiAibk9uZ|eyJhbGciOiAibk9uR|eyJhbGciOiAibk9OZ|eyJhbGciOiAibk9OR|eyJhbGciOiAiTm9uZ|eyJhbGciOiAiTm9uR|eyJhbGciOiAiTm9OZ|eyJhbGciOiAiTm9OR|eyJhbGciOiAiTk9uZ|eyJhbGciOiAiTk9uR|eyJhbGciOiAiTk9OZ|eyJhbGciOiAiTk9OR|eyJ0eXAiOiJKV1QiLCJhbGciOiJub25l|eyJ0eXAiOiJKV1QiLCJhbGciOiJub25F|eyJ0eXAiOiJKV1QiLCJhbGciOiJub05l|eyJ0eXAiOiJKV1QiLCJhbGciOiJub05F|eyJ0eXAiOiJKV1QiLCJhbGciOiJuT25l|eyJ0eXAiOiJKV1QiLCJhbGciOiJuT25F|eyJ0eXAiOiJKV1QiLCJhbGciOiJuT05l|eyJ0eXAiOiJKV1QiLCJhbGciOiJuT05F|eyJ0eXAiOiJKV1QiLCJhbGciOiJOb25l|eyJ0eXAiOiJKV1QiLCJhbGciOiJOb25F|eyJ0eXAiOiJKV1QiLCJhbGciOiJOb05l|eyJ0eXAiOiJKV1QiLCJhbGciOiJOb05F|eyJ0eXAiOiJKV1QiLCJhbGciOiJOT25l|eyJ0eXAiOiJKV1QiLCJhbGciOiJOT25F|eyJ0eXAiOiJKV1QiLCJhbGciOiJOT05l|eyJ0eXAiOiJKV1QiLCJhbGciOiJOT05F|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJub25l|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJub25F|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJub05l|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJub05F|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJuT25l|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJuT25F|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJuT05l|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJuT05F|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJOb25l|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJOb25F|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJOb05l|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJOb05F|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJOT25l|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJOT25F|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJOT05l|eyJ0eXAiOiAiSldUIiwgImFsZyI6ICJOT05F)'
+    condition: selection
+falsepositives:
+    - OpenID Connect request objects, which may be unsigned, and your own scanners
+level: high

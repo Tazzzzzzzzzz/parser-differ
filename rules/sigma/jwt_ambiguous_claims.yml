@@ -1,0 +1,25 @@
+title: JWT With Claims That Parsers Read Differently
+id: f50e4250-9706-509e-8b9b-f02b6ee4a7a6
+status: experimental
+description: |
+    The payload has duplicate or look-alike names, bad types or broken JSON, so two services
+    can read a different user or role from one signed token.
+    Generated from parserdiffer/rules.py; do not edit by hand.
+references:
+    - https://www.rfc-editor.org/rfc/rfc8725
+author: Tazzzzzzzzzz
+date: 2026-12-27
+tags:
+    - attack.privilege-escalation
+    - attack.t1190
+logsource:
+    product: parser-differ
+    service: jwt_guard
+detection:
+    selection:
+        event: jwt_guard
+        families|contains: claims
+    condition: selection
+falsepositives:
+    - An issuer with a buggy token template. Fix the issuer, because the risk is the same
+level: high

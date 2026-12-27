@@ -1,0 +1,25 @@
+title: JWT Not in Its Normal Form
+id: 023a47f0-b508-5e5a-be6b-3aabd20b58ff
+status: experimental
+description: |
+    The token has padding, spare bits, whitespace, extra parts or JSON serialization. Any holder
+    can re-spell a token this way without the key, which gets past deny lists that match raw text.
+    Generated from parserdiffer/rules.py; do not edit by hand.
+references:
+    - https://www.rfc-editor.org/rfc/rfc8725
+author: Tazzzzzzzzzz
+date: 2026-12-27
+tags:
+    - attack.defense-evasion
+    - attack.t1550.001
+logsource:
+    product: parser-differ
+    service: jwt_guard
+detection:
+    selection:
+        event: jwt_guard
+        families|contains: shape
+    condition: selection
+falsepositives:
+    - Clients that copy tokens with stray whitespace
+level: medium

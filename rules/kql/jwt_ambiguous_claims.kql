@@ -1,0 +1,14 @@
+// JWT With Claims That Parsers Read Differently
+// Generated from parserdiffer/rules.py; do not edit by hand.
+// Expects the output of `parser-differ check` in a custom table called JwtGuard_CL.
+//   claim_duplicate: The same claim name appears twice
+//   claim_lookalike: A claim name matches another, or a standard one, once case and hidden characters are ignored
+//   claim_type: A standard claim has the wrong JSON type
+//   claim_number: A number is too large or not finite, so parsers round it differently
+//   claim_text: A string has half of a surrogate pair, which some languages replace
+//   payload_json: The payload is not one strict UTF-8 JSON object
+JwtGuard_CL
+| where event == "jwt_guard" and families has "claims"
+| summarize Tokens = dcount(token_id), Requests = count(), Findings = make_set(findings),
+    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by source
+| sort by Requests desc

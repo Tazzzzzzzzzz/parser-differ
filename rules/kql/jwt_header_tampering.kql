@@ -1,0 +1,13 @@
+// JWT Header Tampering
+// Generated from parserdiffer/rules.py; do not edit by hand.
+// Expects the output of `parser-differ check` in a custom table called JwtGuard_CL.
+//   header_alg: alg is missing, none, or not on the allow list
+//   header_crit: crit, b64 or zip asks for an extension signed JWTs don't use
+//   header_key: The header brings its own key or a link to one
+//   header_type: typ or kid has an unexpected value
+//   header_json: The header is not one strict JSON object with unique names
+JwtGuard_CL
+| where event == "jwt_guard" and families has "header"
+| summarize Tokens = dcount(token_id), Requests = count(), Findings = make_set(findings),
+    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by source
+| sort by Requests desc

@@ -1,0 +1,24 @@
+title: JWT Header Tampering
+id: 1fb63705-7510-54ec-979c-a8138e9f7d3f
+status: experimental
+description: |
+    The header asks for no algorithm, one that isn't allowed, an unknown extension, or its own key.
+    Generated from parserdiffer/rules.py; do not edit by hand.
+references:
+    - https://www.rfc-editor.org/rfc/rfc8725
+author: Tazzzzzzzzzz
+date: 2026-12-27
+tags:
+    - attack.credential-access
+    - attack.t1606
+logsource:
+    product: parser-differ
+    service: jwt_guard
+detection:
+    selection:
+        event: jwt_guard
+        families|contains: header
+    condition: selection
+falsepositives:
+    - Tokens from an issuer whose algorithm is missing from the guard's allow list
+level: high

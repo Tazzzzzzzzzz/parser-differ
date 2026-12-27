@@ -1,0 +1,1 @@
+where(event=jwt_guard AND families=/claims/)
