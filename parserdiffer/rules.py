@@ -9,7 +9,7 @@ from pathlib import Path
 from .guard import CODES
 from .tokens import b64
 
-AUTHOR = "Tazzzzzzzzzz"
+AUTHOR = "tazbeel"
 DATE = "2026-12-27"
 NAMESPACE = uuid.UUID("0c5a8f0e-5d0b-4d0e-9a55-7c1f7f0a2b61")
 NOTE = "Generated from parserdiffer/rules.py; do not edit by hand."

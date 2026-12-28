@@ -6,7 +6,7 @@ description: |
     Generated from parserdiffer/rules.py; do not edit by hand.
 references:
     - https://www.rfc-editor.org/rfc/rfc8725
-author: Tazzzzzzzzzz
+author: tazbeel
 date: 2026-12-27
 tags:
     - attack.credential-access

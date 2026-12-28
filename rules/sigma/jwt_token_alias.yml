@@ -7,7 +7,7 @@ description: |
     Generated from parserdiffer/rules.py; do not edit by hand.
 references:
     - https://www.rfc-editor.org/rfc/rfc8725
-author: Tazzzzzzzzzz
+author: tazbeel
 date: 2026-12-27
 tags:
     - attack.defense-evasion
@@ -28,7 +28,7 @@ status: experimental
 description: |
     The same decoded token arrived as different text. Someone may be replaying a revoked token.
     Generated from parserdiffer/rules.py; do not edit by hand.
-author: Tazzzzzzzzzz
+author: tazbeel
 date: 2026-12-27
 tags:
     - attack.defense-evasion

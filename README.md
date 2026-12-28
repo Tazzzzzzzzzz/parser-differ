@@ -96,7 +96,7 @@ flowchart LR
 ## How to run
 
 ```bash
-git clone https://github.com/Tazzzzzzzzzz/parser-differ
+git clone https://github.com/tazbeel/parser-differ
 cd parser-differ
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
