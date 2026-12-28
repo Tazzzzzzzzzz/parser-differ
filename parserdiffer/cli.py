@@ -65,10 +65,10 @@ def cmd_run(args) -> int:
 
 def cmd_check(args) -> int:
     algorithms = tuple(args.alg.split(","))
-    if args.file:
-        stream = open(args.file, encoding="utf-8", errors="surrogateescape", newline="\n")
-    else:
-        stream = sys.stdin
+    # Read a pipe the same way as a file. Plain sys.stdin can stop at the first byte that is
+    # not UTF-8, so one bad token would hide every token after it.
+    source = args.file or sys.stdin.fileno()
+    stream = open(source, encoding="utf-8", errors="surrogateescape", newline="\n", closefd=bool(args.file))
     rejected = False
     with stream:
         for line in stream:
